@@ -23,6 +23,7 @@
   --color-eval-white: #efe4cf;
   --color-eval-black: #1c1410;
   --shadow-felt: inset 0 0 2rem rgb(0 0 0 / 35%);
+  --color-felt-well: rgb(0 0 0 / 12%);
 
   /* Move labels: hue carries mood, the glyph carries meaning */
   --color-label-brilliant: #26c2a3;
@@ -69,15 +70,25 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
-  --radius-sm: 2px;
-  --radius-md: 6px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
   --radius-round: 999px;
   --border-inlay: 2px;
+  --border-hairline: 1px;
+
+  /* Depth: a hairline catches the light at the edge, the shadow lifts the piece off the table */
+  --color-border: rgb(239 228 207 / 10%);
+  --sheen: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 40%);
+  --glow-brass: radial-gradient(60rem 30rem at 50% -10rem, rgb(212 168 75 / 9%), transparent 70%);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 1px rgb(0 0 0 / 20%);
+  --shadow-2: 0 12px 32px -12px rgb(0 0 0 / 60%), 0 2px 6px rgb(0 0 0 / 25%);
 
   /* Motion */
   --duration-fast: 120ms;
   --duration-base: 220ms;
   --duration-slow: 420ms;
+  --duration-dramatic: 900ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -91,6 +102,11 @@
   --color-text-muted: #5e4b3a;
   --color-accent: #6e4f0f;
   --color-focus: #6e4f0f;
+  --color-border: rgb(42 29 21 / 14%);
+  --sheen: linear-gradient(180deg, rgb(255 255 255 / 45%), transparent 40%);
+  --glow-brass: radial-gradient(60rem 30rem at 50% -10rem, rgb(212 168 75 / 22%), transparent 70%);
+  --shadow-1: 0 1px 2px rgb(42 29 21 / 12%), 0 1px 1px rgb(42 29 21 / 8%);
+  --shadow-2: 0 12px 32px -12px rgb(42 29 21 / 28%), 0 2px 6px rgb(42 29 21 / 10%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -98,5 +114,6 @@
     --duration-fast: 0ms;
     --duration-base: 0ms;
     --duration-slow: 0ms;
+    --duration-dramatic: 0ms;
   }
 }

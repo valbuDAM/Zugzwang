@@ -6,9 +6,17 @@
   cursor: pointer;
 }
 
+/* The graph draws itself from the first move to the last. */
 .eval-graph svg {
   display: block;
   inline-size: 100%;
+  animation: graph-draw var(--duration-dramatic) var(--ease-out);
+}
+
+@keyframes graph-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
 }
 
 .eval-graph-white {
@@ -28,6 +36,9 @@
 .eval-graph-dot {
   stroke: var(--color-eval-black);
   fill: var(--dot);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop var(--duration-base) var(--ease-spring) backwards;
 }
 
 .eval-graph-dot[data-label="brilliant"] {

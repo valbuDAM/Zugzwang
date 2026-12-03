@@ -8,16 +8,23 @@
   column-gap: var(--space-3);
   align-items: baseline;
   padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  border: var(--border-hairline) solid var(--color-border);
   border-inline-start: var(--space-1) solid var(--game-card-inlay);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--sheen), var(--color-surface);
+  box-shadow: var(--shadow-1);
   color: var(--color-text);
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition:
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
+/* Picked up off the table: a pixel higher, a longer shadow. */
 .game-card:hover {
-  background: var(--color-raised);
+  background: var(--sheen), var(--color-raised);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-1px);
 }
 
 .game-card[data-result="win"] {

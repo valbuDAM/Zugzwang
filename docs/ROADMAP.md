@@ -1,13 +1,14 @@
 ﻿# Roadmap — Zugzwang
 
-▶ Siguiente tarea: v1.0 · Publicar (pasos de la usuaria), tras el squash merge del PR de limpieza
+▶ Siguiente tarea: v1.0 · Publicar (pasos de la usuaria), tras el squash merge del PR del rediseño (`fix/ui-polish`)
 
 ## Notas de traspaso (tarea en curso)
 
 > Lo primero que se lee tras un `/clear`. Se reescribe al cerrar o pausar cada tarea. El detalle de las tareas ya hechas está en el historial de git y en `docs/DECISIONS.md`.
 
+- **Rediseño «club con efectos» (03-12-2026)**, rama `fix/ui-polish`, pedido por la usuaria fuera del plan: profundidad (sombras, canto, brillo), paneles, campos y botones unificados, enlace a inicio en la barra; la portada juega en bucle el mate de la partida de la Ópera (sustituye al zugzwang de Sämisch–Nimzowitsch) y el rey cae; en el análisis saltan las insignias, se dibuja el gráfico, la precisión cuenta y la casilla destella en brillantes, garrafales y mates. Todo se apaga con movimiento reducido. Detalle en `docs/DESIGN.md` (Profundidad, Movimiento). El helper de axe de los e2e ya no espera a animaciones infinitas, de scroll ni ocultas. Verificado en local: lint, tipos, 363 tests, e2e Chromium + móvil (67 pasan). Sin ver a ojo: las animaciones del análisis y la vista de dos columnas (≥ 64rem).
 - **Estado al pausar (13-11-2026):**
-  - R1–R8 en `main` (#75–#83). **Limpieza para v1.0 hecha** en la rama `chore/v1-cleanup` (ADR-034), PR [#84](https://github.com/valbuDAM/Zugzwang/pull/84). Falta que pase la CI y que la usuaria lo revise y haga squash merge.
+  - R1–R8 en `main` (#75–#83). **Limpieza para v1.0** fusionada en `main` (#84, 13-11-2026).
   - **GitHub Actions vuelve a estar bloqueado por facturación** (13-11-2026): los jobs no llegan a arrancar («account is locked due to a billing issue») y los últimos pushes a `main` salen en rojo por eso, no por el código. **La usuaria ha abierto un ticket a GitHub Support** (13-11-2026): el repo es público y Actions no debería cobrar nada.
   - **Para retomar:** 1) ¿respondió GitHub al ticket? Comprobar si Actions arranca: `gh pr checks 84` y, si sigue en rojo, leer las anotaciones del job (`gh api repos/valbuDAM/Zugzwang/check-runs/<job>/annotations`). 2) Con la cuenta desbloqueada, relanzar la CI del #84 (`gh run rerun <run> --failed`). 3) En verde: revisar en local y squash merge. 4) Seguir con [Reflow a 320 px](#reflow-a-320-px--pendiente).
   - **Producción comprobada (13-11-2026)** en https://chessanalyzer.bvalbuena06.workers.dev/: `crossOriginIsolated` es `true`, llegan COOP y COEP, el `.wasm` se sirve como `application/wasm` y las rutas internas responden 200 (fallback SPA). Cloudflare Workers Builds despliega cada push a `main`.

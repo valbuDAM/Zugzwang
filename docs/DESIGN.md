@@ -8,7 +8,8 @@ La sala de un club de ajedrez antiguo: mesas de nogal, herrajes de latón y tape
 - El latón (`--color-accent`) es escaso: marca, foco, marcos y el estado activo. No se usa para rellenar superficies.
 - El fieltro y el tablero son iguales en los dos temas: la mesa es la mesa.
 - El significado nunca depende solo del color (glifo o texto siempre presentes).
-- Sin mayúsculas sostenidas en etiquetas, sin numeraciones decorativas, sin animaciones de entrada por sección.
+- Sin mayúsculas sostenidas en etiquetas ni numeraciones decorativas.
+- «Club con efectos»: el movimiento puede ser dramático (entradas escalonadas, mate en la portada, análisis que se revela), pero siempre se apaga con `prefers-reduced-motion`.
 
 ## Color
 
@@ -60,23 +61,31 @@ Icono de la app: `public/favicon.svg` (peón de marfil sobre fieltro con la insi
 ## Espacio, radios y bordes
 
 - Rejilla de 4 px: `--space-1` … `--space-8` = 4, 8, 12, 16, 24, 32, 48, 64 px.
-- Radios: `--radius-sm` 2 px (barra de evaluación), `--radius-md` 6 px (paneles, botones), `--radius-round` (insignias).
-- `--border-inlay` 2 px: el filete de latón (marcos, foco, separador del héroe).
+- Radios: `--radius-sm` 4 px (barra de evaluación), `--radius-md` 8 px (botones, campos, tarjetas), `--radius-lg` 14 px (paneles, tapetes), `--radius-round` (insignias, botones secundarios, interruptor de tema).
+- `--border-inlay` 2 px: el filete de latón (marcos, foco). `--border-hairline` 1 px en `--color-border`: el canto de la madera en paneles, tarjetas, barra superior y separadores.
+
+## Profundidad
+
+- `--shadow-1` para lo que se apoya (botones, tarjetas, campos hundidos con `inset`); `--shadow-2` para lo que se levanta (paneles, tapetes, tarjeta al pasar el ratón).
+- `--sheen`: brillo muy leve arriba de cada superficie; `--glow-brass`: halo de latón tenue en la cabecera de la página.
+- Clase `.panel` (base.css): panel de madera con canto, brillo y sombra. Formularios de la portada, filtros y hoja lateral de la partida.
+- En el tapete, los botones secundarios se hunden en `--color-felt-well`.
 
 ## Disposición
 
 - `--page-wide` 80rem: ancho de la portada y de la página de una partida. El resto de páginas se queda en `--measure`.
-- **Portada:** la marca y las dos entradas (usuario, PGN) a la izquierda; a la derecha, la mesa del club (marco de madera, filete de latón, tapete) con la posición final de Sämisch – Nimzowitsch, 1923, la partida del «zugzwang inmortal», que además se puede abrir en el visor.
+- **Portada:** la marca y las dos entradas (usuario, PGN) a la izquierda; a la derecha, la mesa del club (marco de madera, filete de latón, tapete) donde se juega en bucle el final de la partida de la Ópera (Morphy, París, 1858): 15. Axd7+ Cxd7 16. Db8+!! Cxb8 17. Td8#. El rey negro late en rojo en cada jaque y, mateado, cae tumbado. La partida se puede abrir en el visor. Con movimiento reducido se muestra directamente el mate.
 - **Partida (≥ 64rem):** dos columnas sobre el tapete. A la izquierda el tablero, que se queda fijo al desplazar y nunca pasa de `--board-max` (44rem) ni del alto de la ventana; a la derecha, los datos de la partida y la planilla (`--color-surface`, mínimo `--side-min` 22rem) con todo el análisis: precisión, apertura, gráfico, jugada actual, lista de jugadas y recuento de etiquetas. Por debajo de 64rem, lo mismo en una columna.
 - La precisión va en dos placas con los colores de la barra de evaluación (clara para las blancas, oscura para las negras).
 - Sobre el tapete no se usa el latón para texto ni bordes de botones: en el tema claro es demasiado oscuro. Se usan `--color-on-felt` y `--color-on-felt-muted`.
 
 ## Movimiento
 
-- `--duration-fast` 120 ms (hover) · `--duration-base` 220 ms (aparición de insignias) · `--duration-slow` 420 ms (barra de evaluación y fundido al cambiar de tema).
-- `--ease-out` para desplazamientos; `--ease-spring` (con rebote) solo para la insignia que «se posa».
-- Con `prefers-reduced-motion: reduce`, las tres duraciones pasan a 0 ms.
-- El movimiento responde a acciones de la usuaria; nada se anima solo salvo la insignia al cargar.
+- `--duration-fast` 120 ms (hover, paso del escalonado) · `--duration-base` 220 ms (aparición de insignias) · `--duration-slow` 420 ms (barra de evaluación, entradas, fundido al cambiar de tema) · `--duration-dramatic` 900 ms (gráfico que se dibuja, destello de casilla, rey que cae).
+- `--ease-out` para desplazamientos; `--ease-spring` (con rebote) para lo que «se posa»: insignias, puntos del gráfico, barra de evaluación, rey que cae.
+- `@keyframes pop` (base.css) para todo lo que aparece creciendo; `enter` para pantallas, héroe y tarjetas (escalonadas con `--i`, máximo 8).
+- Análisis: cada insignia salta al llegar su veredicto, la brillante destella; el gráfico se traza de izquierda a derecha; la precisión cuenta desde 0; la casilla de una brillante destella en turquesa y la de un garrafal o un mate en rojo.
+- Con `prefers-reduced-motion: reduce`, las cuatro duraciones pasan a 0 ms; la cuenta de la precisión y el bucle de la portada se saltan por JS, y la revelación al desplazar (`animation-timeline`) solo existe sin esa preferencia.
 
 ## Tablero
 

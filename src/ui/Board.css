@@ -24,7 +24,7 @@
   translate: -65% -35%;
   pointer-events: none;
   /* Lands once the piece has: chessground slides it for about as long. */
-  animation: board-mark-land var(--duration-base) var(--ease-spring) var(--duration-base) backwards;
+  animation: pop var(--duration-base) var(--ease-spring) var(--duration-base) backwards;
 }
 
 .board-mark .move-badge {
@@ -34,10 +34,40 @@
   box-shadow: 0 0 0 var(--border-inlay) var(--color-on-label);
 }
 
-@keyframes board-mark-land {
+/* The square of a dramatic move flares in the label's colour, then keeps a faint glow. */
+.board-flash {
+  position: absolute;
+  top: calc(var(--row) * 12.5%);
+  left: calc(var(--col) * 12.5%);
+  inline-size: 12.5%;
+  block-size: 12.5%;
+  background: radial-gradient(circle, var(--flash) 0, transparent 70%);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: board-flash var(--duration-dramatic) var(--ease-out) var(--duration-base) backwards;
+}
+
+.board-flash:not([data-label="brilliant"], [data-label="blunder"], [data-label="mate"]) {
+  display: none;
+}
+
+.board-flash[data-label="brilliant"] {
+  --flash: var(--color-label-brilliant);
+}
+
+.board-flash[data-label="blunder"],
+.board-flash[data-label="mate"] {
+  --flash: var(--color-label-mate);
+}
+
+@keyframes board-flash {
   from {
     opacity: 0;
-    scale: 0.4;
+    scale: 0.5;
+  }
+  30% {
+    opacity: 1;
+    scale: 1.6;
   }
 }
 

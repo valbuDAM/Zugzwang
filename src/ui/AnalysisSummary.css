@@ -13,8 +13,9 @@
 .analysis-summary-accuracy span {
   display: grid;
   padding: var(--space-2) var(--space-3);
-  border: var(--border-inlay) solid var(--color-accent);
+  border: var(--border-hairline) solid var(--color-border);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
   background: var(--color-eval-white);
   color: var(--color-eval-black);
   font-size: var(--text-sm);

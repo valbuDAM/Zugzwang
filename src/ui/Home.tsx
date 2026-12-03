@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { getPlayer, normalizeUser } from '../domain/chesscom.ts';
@@ -9,22 +9,38 @@ import { Board } from './Board.tsx';
 import { MoveBadge } from './MoveBadge.tsx';
 import { storePastedGame } from './PastedGamePage.tsx';
 import { PastePgn } from './PastePgn.tsx';
+import { motionAllowed } from './theme.ts';
 import './Home.css';
 
-// The "immortal zugzwang game": White resigned with every move losing material. It names the app, so it is
-// the position on the home page's table, and a game to try the viewer with when chess.com is out of reach.
+// Morphy's Opera game: a queen sacrifice and a rook mate on d8. Its finish plays on the home page's table, and
+// it is a game to try the viewer with when chess.com is out of reach.
 const EXAMPLE: PgnGame = {
-  white: 'Sämisch',
-  black: 'Nimzowitsch',
-  result: '0-1',
-  date: '1923.03.??',
+  white: 'Morphy',
+  black: 'Duque de Brunswick y conde Isouard',
+  result: '1-0',
+  date: '1858.11.02',
   pgn:
-    '[White "Sämisch"]\n[Black "Nimzowitsch"]\n[Result "0-1"]\n\n' +
-    '1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Be7 6. Nc3 O-O 7. O-O d5 8. Ne5 c6 9. cxd5 cxd5 ' +
-    '10. Bf4 a6 11. Rc1 b5 12. Qb3 Nc6 13. Nxc6 Bxc6 14. h3 Qd7 15. Kh2 Nh5 16. Bd2 f5 17. Qd1 b4 ' +
-    '18. Nb1 Bb5 19. Rg1 Bd6 20. e4 fxe4 21. Qxh5 Rxf2 22. Qg5 Raf8 23. Kh1 R8f5 24. Qe3 Bd3 25. Rce1 h6 0-1',
+    '[White "Morphy"]\n[Black "Duque de Brunswick y conde Isouard"]\n[Result "1-0"]\n\n' +
+    '1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 ' +
+    '10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 ' +
+    '17. Rd8# 1-0',
 };
-const EXAMPLE_FEN = parseGamePgn(EXAMPLE.pgn).at(-1)?.fen ?? '';
+// From 14… Qe6 to the mate: Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#. The black king stays on e8 throughout.
+const FINALE = parseGamePgn(EXAMPLE.pgn).slice(-6);
+const MATE = FINALE.length - 1;
+const MOVE_MS = 1300;
+const MATE_MS = 5000;
+
+/** The step of the finale on show: it plays in a loop, or rests on the mate when motion is reduced. */
+function useFinale() {
+  const [step, setStep] = useState(() => (motionAllowed() ? 0 : MATE));
+  useEffect(() => {
+    if (!motionAllowed()) return;
+    const id = setTimeout(() => setStep((s) => (s + 1) % FINALE.length), step === MATE ? MATE_MS : MOVE_MS);
+    return () => clearTimeout(id);
+  }, [step]);
+  return step;
+}
 
 export function Home() {
   const { t } = useTranslation();
@@ -32,6 +48,8 @@ export function Home() {
   const [user, setUser] = useState('');
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const position = FINALE[useFinale()];
+  const mate = position?.san?.endsWith('#') ?? false;
 
   function check() {
     const name = normalizeUser(user);
@@ -58,28 +76,38 @@ export function Home() {
         <div className="home-entry">
           <h1>{t('app.title')}</h1>
           <p className="home-lead">{t('home.lead')}</p>
-          <form className="user-form" onSubmit={submit}>
-            <label htmlFor="user">{t('home.userLabel')}</label>
-            <div className="user-form-row">
-              <input
-                id="user"
-                value={user}
-                onChange={(e) => setUser(e.target.value)}
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                required
-              />
-              <button type="submit" disabled={checking}>
-                {t('home.submit')}
-              </button>
-            </div>
-          </form>
-          {error !== null && <ApiError error={error} onRetry={check} />}
-          <PastePgn />
+          <div className="home-forms panel">
+            <form className="user-form" onSubmit={submit}>
+              <label htmlFor="user">{t('home.userLabel')}</label>
+              <div className="user-form-row">
+                <input
+                  id="user"
+                  value={user}
+                  onChange={(e) => setUser(e.target.value)}
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  required
+                />
+                <button type="submit" disabled={checking}>
+                  {t('home.submit')}
+                </button>
+              </div>
+            </form>
+            {error !== null && <ApiError error={error} onRetry={check} />}
+            <PastePgn />
+          </div>
         </div>
-        <figure className="home-table">
-          <Board fen={EXAMPLE_FEN} label={t('home.example.boardLabel')} />
+        <figure
+          className="home-table"
+          data-check={position?.san?.endsWith('+') || undefined}
+          data-mate={mate || undefined}
+        >
+          <Board
+            fen={position?.fen ?? ''}
+            label={t('home.example.boardLabel')}
+            marks={mate ? [{ square: 'e8', label: 'mate' }] : []}
+          />
           <figcaption>
             <strong>{t('home.example.title')}</strong>
             <span>{t('home.example.caption')}</span>

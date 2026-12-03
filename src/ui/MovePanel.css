@@ -58,8 +58,8 @@
 
 .move-panel button {
   padding: var(--space-2) var(--space-4);
-  border: var(--border-inlay) solid var(--color-accent);
-  border-radius: var(--radius-md);
+  border: var(--border-hairline) solid var(--color-text-muted);
+  border-radius: var(--radius-round);
   background: transparent;
   font-weight: 700;
 }

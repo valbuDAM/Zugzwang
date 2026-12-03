@@ -49,13 +49,15 @@ it('renders the title and a labelled user form on /', () => {
   expect(screen.getByLabelText('Usuario de chess.com')).toBeInTheDocument();
 });
 
-it('shows the zugzwang position on / and opens its game in the viewer', async () => {
+it('shows the Opera game finale on / and opens its game in the viewer', async () => {
   render(<App />);
-  expect(screen.getByRole('img', { name: /en zugzwang/ })).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: /partida de la Ópera/ })).toBeInTheDocument();
+  // No matchMedia here, so no motion: the table rests on the finale's last move, which must be the mate.
+  expect(document.querySelector('.home-table')).toHaveAttribute('data-mate');
   await userEvent.click(screen.getByRole('button', { name: 'Ver esta partida' }));
   expect(window.location.pathname).toBe('/pgn');
-  expect(screen.getByRole('heading', { name: 'Sämisch contra Nimzowitsch' })).toBeInTheDocument();
-  expect(screen.getByRole('status')).toHaveTextContent('Jugada 0 de 50');
+  expect(screen.getByRole('heading', { name: 'Morphy contra Duque de Brunswick y conde Isouard' })).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('Jugada 0 de 33');
 });
 
 it('goes to /u/:user and lists the newest month on submit', async () => {

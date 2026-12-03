@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
 import { getArchives, getMonthGames } from '../domain/chesscom.ts';
@@ -128,8 +128,8 @@ export function UserPage({ user }: { user: string }) {
               </h2>
               {games?.length ? (
                 <ol className="month-games">
-                  {games.map((game) => (
-                    <li key={game.url}>
+                  {games.map((game, i) => (
+                    <li key={game.url} style={{ '--i': Math.min(i, 8) } as CSSProperties}>
                       <GameCard
                         game={game}
                         user={user}
@@ -194,7 +194,7 @@ function Filters({ archives, query, active, shown, total, onChange }: Props) {
     </label>
   );
   return (
-    <form className="filters" aria-label={t('filters.title')} onSubmit={(e) => e.preventDefault()}>
+    <form className="filters panel" aria-label={t('filters.title')} onSubmit={(e) => e.preventDefault()}>
       {select('timeClass', options(TIME_CLASSES, 'card.timeClass', tr))}
       {select('color', options(COLORS, 'filters.colors', tr))}
       {select('result', options(RESULTS, 'card.result', tr))}
