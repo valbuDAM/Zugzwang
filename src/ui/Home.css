@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/correctness/noUnknownTypeSelector: the home table's king is a chessground custom element (piece). */
 .page {
   display: grid;
   gap: var(--space-4);
@@ -9,6 +10,15 @@
 
 .page h1 {
   font-size: var(--text-display);
+}
+
+/* The grid gap spaces the page; a paragraph's own margin would double it. */
+.page > p {
+  margin: 0;
+}
+
+.page > h2 {
+  margin-block-start: var(--space-4);
 }
 
 .page-lead {
@@ -68,6 +78,13 @@
   justify-items: start;
 }
 
+.home-forms {
+  display: grid;
+  gap: var(--space-4);
+  inline-size: 100%;
+  padding: var(--space-5);
+}
+
 .home h1 {
   color: var(--color-accent);
   letter-spacing: -0.02em;
@@ -84,10 +101,10 @@
   margin: 0;
   padding: var(--space-4);
   border: var(--space-2) solid var(--color-raised);
-  border-radius: var(--radius-md);
-  outline: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  outline: var(--border-hairline) solid var(--color-accent);
   background: var(--color-felt);
-  box-shadow: var(--shadow-felt);
+  box-shadow: var(--shadow-felt), var(--shadow-2);
   color: var(--color-on-felt);
 }
 
@@ -110,16 +127,92 @@
   min-block-size: var(--target-touch);
   padding: var(--space-2) var(--space-4);
   border: var(--border-inlay) solid var(--color-on-felt-muted);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-round);
   background: transparent;
   font-weight: 700;
+}
+
+/* The finale of the Opera game: the king in check throbs red, and once mated it topples over. chessground places
+   pieces with transform, so the fall turns a copy of the piece's image instead of the piece itself. */
+.home-table[data-check] piece.king.black {
+  animation: king-check var(--duration-dramatic) var(--ease-out) 2;
+}
+
+@keyframes king-check {
+  50% {
+    filter: drop-shadow(0 0 var(--space-2) var(--color-label-mate));
+  }
+}
+
+.home-table[data-mate] piece.king.black {
+  background-size: 0;
+}
+
+.home-table[data-mate] piece.king.black::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  transform-origin: 50% 90%;
+  rotate: 78deg;
+  translate: 0 12%;
+  filter: drop-shadow(0 0 var(--space-2) var(--color-label-mate));
+  animation: king-fall var(--duration-dramatic) var(--ease-spring) var(--duration-slow) backwards;
+}
+
+@keyframes king-fall {
+  from {
+    rotate: 0deg;
+    translate: 0;
+    filter: none;
+  }
+}
+
+/* The wordmark: a glint of brass runs across the letters now and then. */
+.home h1 {
+  background:
+    linear-gradient(100deg, var(--color-accent) 42%, var(--color-focus) 50%, var(--color-accent) 58%) 100% 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation:
+    enter var(--duration-slow) var(--ease-out) backwards,
+    brass-glint calc(var(--duration-dramatic) * 6) var(--ease-out) infinite;
+}
+
+@keyframes brass-glint {
+  from {
+    background-position: 100% 0;
+  }
+  30%,
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* The hero arrives in order: name, promise, the ways in, then the table. */
+.home-entry > *,
+.home-table {
+  animation: enter var(--duration-slow) var(--ease-out) backwards;
+}
+
+.home-entry > :nth-child(2) {
+  animation-delay: calc(var(--duration-fast) * 1);
+}
+
+.home-entry > :nth-child(3) {
+  animation-delay: calc(var(--duration-fast) * 2);
+}
+
+.home-table {
+  animation-delay: calc(var(--duration-fast) * 3);
 }
 
 .home-report {
   display: grid;
   gap: var(--space-5);
   padding-block-start: var(--space-6);
-  border-block-start: var(--border-inlay) solid var(--color-accent);
+  border-block-start: var(--border-hairline) solid var(--color-border);
 }
 
 .home-report h2 {
@@ -163,27 +256,15 @@
 .user-form input {
   flex: 1;
   min-inline-size: 0;
-  padding: var(--space-3);
-  border: var(--border-inlay) solid var(--color-text-muted);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: inherit;
-  font: inherit;
 }
 
 .user-form textarea {
-  padding: var(--space-3);
-  border: var(--border-inlay) solid var(--color-text-muted);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: inherit;
-  font: inherit;
   resize: vertical;
 }
 
 .paste-form {
   padding-block-start: var(--space-4);
-  border-block-start: var(--border-inlay) solid var(--color-raised);
+  border-block-start: var(--border-hairline) solid var(--color-border);
 }
 
 .paste-form button {
@@ -205,7 +286,7 @@
   gap: var(--space-2);
   margin: 0;
   padding: var(--space-3);
-  border: var(--border-inlay) solid var(--color-raised);
+  border: var(--border-hairline) solid var(--color-border);
   border-radius: var(--radius-md);
 }
 
@@ -218,7 +299,8 @@
   padding: var(--space-3) var(--space-5);
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--color-accent);
+  background: var(--sheen), var(--color-accent);
+  box-shadow: var(--shadow-1);
   color: var(--color-bg);
   font-weight: 700;
 }
@@ -228,9 +310,9 @@
   gap: var(--space-3);
   inline-size: 100%;
   padding: var(--space-5);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--color-felt);
-  box-shadow: var(--shadow-felt);
+  box-shadow: var(--shadow-felt), var(--shadow-2);
   color: var(--color-on-felt);
 }
 
@@ -267,7 +349,6 @@
   gap: var(--space-3);
   inline-size: 100%;
   padding-block-start: var(--space-4);
-  border-block-start: var(--border-inlay) solid var(--color-raised);
 }
 
 .month h2 {
@@ -283,10 +364,12 @@
 }
 
 .load-more {
-  padding: var(--space-3) var(--space-5);
-  border: var(--border-inlay) solid var(--color-accent);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  justify-self: center;
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-hairline) solid var(--color-text-muted);
+  border-radius: var(--radius-round);
+  background: var(--sheen), var(--color-surface);
+  box-shadow: var(--shadow-1);
 }
 
 .load-more:disabled {
@@ -298,6 +381,21 @@
 .month-games > li {
   content-visibility: auto;
   contain-intrinsic-size: auto var(--space-8);
+  /* Dealt onto the table one after another; --i stops at 8 so a long month does not keep you waiting. */
+  animation: enter var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--duration-fast) / 2);
+}
+
+/* The report's points rise into place as they scroll into view. A scroll timeline ignores the durations,
+   so it is switched off by hand with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-report-points > * {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
 }
 
 .filters {
@@ -305,6 +403,8 @@
   flex-wrap: wrap;
   align-items: end;
   gap: var(--space-3);
+  inline-size: 100%;
+  padding: var(--space-3) var(--space-4) var(--space-4);
 }
 
 .filter {
@@ -313,14 +413,15 @@
   color: var(--color-text-muted);
 }
 
-.filter select,
+.filter select {
+  padding-block: var(--space-2);
+}
+
 .filters-clear {
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-inlay) solid var(--color-accent);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-hairline) solid var(--color-text-muted);
+  border-radius: var(--radius-round);
+  background: transparent;
 }
 
 .filters-count {

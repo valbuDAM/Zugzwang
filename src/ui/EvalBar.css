@@ -12,7 +12,7 @@
   inset-inline: 0;
   inset-block-end: 0;
   background: var(--color-eval-white);
-  transition: block-size var(--duration-slow) var(--ease-out);
+  transition: block-size var(--duration-slow) var(--ease-spring); /* the bar overshoots a little and settles */
 }
 
 .eval-bar__text {

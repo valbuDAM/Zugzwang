@@ -1,7 +1,7 @@
 import { Chessground } from 'chessground';
 import type { Api } from 'chessground/api';
 import type { Key } from 'chessground/types';
-import { type CSSProperties, useEffect, useRef } from 'react';
+import { type CSSProperties, Fragment, useEffect, useRef } from 'react';
 import { type BadgeLabel, MoveBadge } from './MoveBadge.tsx';
 import 'chessground/assets/chessground.base.css';
 import './Board.css';
@@ -46,17 +46,15 @@ export function Board({
       {marks.map(({ square, label: mark }) => {
         const file = square.charCodeAt(0) - 97; // 'a'
         const rank = Number(square[1]) - 1;
+        const place = { '--col': white ? file : 7 - file, '--row': white ? 7 - rank : rank } as CSSProperties;
         return (
           // Hidden from assistive tech: the board is one image, and the page says the move and its label in words.
-          <span
-            key={square + mark}
-            className="board-mark"
-            aria-hidden="true"
-            data-square={square}
-            style={{ '--col': white ? file : 7 - file, '--row': white ? 7 - rank : rank } as CSSProperties}
-          >
-            <MoveBadge label={mark} />
-          </span>
+          <Fragment key={square + mark}>
+            <span className="board-flash" aria-hidden="true" data-label={mark} style={place} />
+            <span className="board-mark" aria-hidden="true" data-square={square} style={place}>
+              <MoveBadge label={mark} />
+            </span>
+          </Fragment>
         );
       })}
     </div>

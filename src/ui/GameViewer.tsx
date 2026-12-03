@@ -288,7 +288,7 @@ function Viewer({
         </div>
       </div>
       {/* Everything the analysis says, beside the board on a wide screen and under it on a narrow one. */}
-      <div className="game-viewer-side">
+      <div className="game-viewer-side panel">
         {analysis.status !== 'done' && (
           <div className="game-viewer-controls">
             <button

@@ -10,6 +10,8 @@
   font-size: var(--text-sm);
   line-height: 1;
   letter-spacing: -0.04em;
+  /* A label arrives with a bounce as soon as the engine has judged the move. */
+  animation: pop var(--duration-base) var(--ease-spring) backwards;
 }
 
 .move-badge svg {
@@ -50,4 +52,17 @@
 .move-badge[data-label="mate"] {
   --badge-bg: var(--color-label-mate);
   color: var(--color-on-label-strong);
+}
+
+/* A brilliant move flashes once, a ring of its own colour spreading out. */
+.move-badge[data-label="brilliant"] {
+  animation:
+    pop var(--duration-base) var(--ease-spring) backwards,
+    badge-shine var(--duration-dramatic) var(--ease-out) var(--duration-base);
+}
+
+@keyframes badge-shine {
+  40% {
+    filter: drop-shadow(0 0 var(--space-2) var(--color-label-brilliant)) brightness(1.3);
+  }
 }

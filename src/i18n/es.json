@@ -17,9 +17,9 @@
     "userLabel": "Usuario de chess.com",
     "submit": "Ver partidas",
     "example": {
-      "boardLabel": "Posición final de Sämisch contra Nimzowitsch: las blancas, en zugzwang",
-      "title": "Sämisch contra Nimzowitsch, Copenhague, 1923",
-      "caption": "Tras 25… h6 las blancas abandonaron: cualquier jugada que hagan pierde material. Eso es un zugzwang.",
+      "boardLabel": "Final de la partida de la Ópera: Morphy entrega la dama en b8 y da mate con la torre en d8",
+      "title": "La partida de la Ópera, París, 1858",
+      "caption": "Morphy entrega la dama en b8 y la torre da mate en d8. Diecisiete jugadas, ninguna de sobra.",
       "open": "Ver esta partida"
     },
     "report": {
